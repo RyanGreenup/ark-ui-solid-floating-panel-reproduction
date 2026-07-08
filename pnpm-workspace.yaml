@@ -1,0 +1,7 @@
+packages:
+  - "."
+allowBuilds:
+  "@tailwindcss/oxide": true
+  esbuild: true
+# patchedDependencies:
+#   "@ark-ui/solid@5.37.1": patches/@ark-ui__solid@5.37.1.patch

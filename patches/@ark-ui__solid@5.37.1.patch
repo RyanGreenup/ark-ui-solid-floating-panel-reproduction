@@ -1,0 +1,47 @@
+diff --git a/dist/chunk/TTZJGRXI.jsx b/dist/chunk/TTZJGRXI.jsx
+index 8e7d5cda711a76ab049db44bb685810bca253647..522b1bc6e5b38c46960a119f6d7a8062bcd92734 100644
+--- a/dist/chunk/TTZJGRXI.jsx
++++ b/dist/chunk/TTZJGRXI.jsx
+@@ -27,6 +27,10 @@ import {
+ import {
+   __export
+ } from "./7IUG3E2V.jsx";
++import {
++  composeRefs
++} from "./PT2CJE3O.jsx";
++import { Show } from "solid-js";
+ 
+ // src/components/floating-panel/floating-panel-body.tsx
+ import { mergeProps } from "@zag-js/solid";
+@@ -62,10 +66,11 @@ var FloatingPanelContent = (props) => {
+     () => presence().presenceProps,
+     props
+   );
+-  if (presence().unmounted) {
+-    return null;
+-  }
+-  return <ark.div {...mergedProps} />;
++  return (
++    <Show when={!presence().unmounted}>
++      <ark.div {...mergedProps} ref={composeRefs(presence().ref, props.ref)} />
++    </Show>
++  );
+ };
+ 
+ // src/components/floating-panel/floating-panel-context.tsx
+@@ -93,10 +98,11 @@ var FloatingPanelPositioner = (props) => {
+   const floatingPanel2 = useFloatingPanelContext();
+   const mergedProps = mergeProps6(() => floatingPanel2().getPositionerProps(), props);
+   const presence = usePresenceContext();
+-  if (presence().unmounted) {
+-    return null;
+-  }
+-  return <ark.div {...mergedProps} />;
++  return (
++    <Show when={!presence().unmounted}>
++      <ark.div {...mergedProps} />
++    </Show>
++  );
+ };
+ 
+ // src/components/floating-panel/floating-panel-resize-trigger.tsx

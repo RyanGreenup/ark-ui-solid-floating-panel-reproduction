@@ -2,14 +2,20 @@
   "name": "vite-template-solid",
   "version": "0.0.0",
   "description": "",
+  "license": "MIT",
   "type": "module",
   "scripts": {
+    "dev:patched": "pnpm run dev",
+    "dev:unpatched": "pnpm --config.patchedDependencies=false run dev",
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
     "serve": "vite preview"
   },
-  "license": "MIT",
+  "dependencies": {
+    "@ark-ui/solid": "^5.37.1",
+    "solid-js": "^1.9.9"
+  },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.1.13",
@@ -18,9 +24,5 @@
     "typescript": "^5.9.2",
     "vite": "^7.1.4",
     "vite-plugin-solid": "^2.11.8"
-  },
-  "dependencies": {
-    "@ark-ui/solid": "^5.37.1",
-    "solid-js": "^1.9.9"
   }
 }
